@@ -1,0 +1,20 @@
+{
+  "name": "lexflow-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace=backend run start:dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "db:migrate": "npm --workspace=backend run prisma:migrate",
+    "db:seed": "npm --workspace=backend run prisma:seed",
+    "db:generate": "npm --workspace=backend run prisma:generate"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

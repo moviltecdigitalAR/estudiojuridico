@@ -1,0 +1,329 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = env("DATABASE_PROVIDER")
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password      String
+  nombre        String
+  apellido      String
+  telefono      String?
+  avatar        String?
+  rol           String    @default("ABOGADO")
+  permisos      String    @default("[]")
+  activo        Boolean   @default(true)
+  ultimoAcceso  DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  estudioId     String?
+  estudio       Estudio?  @relation(fields: [estudioId], references: [id])
+
+  expedientes   Expediente[]
+  actuaciones   Actuacion[]
+  pagos         Pago[]
+  gastos        Gasto[]
+  recordatorios Recordatorio[]
+  auditorias    Auditoria[]
+  documentos    Documento[]
+  notificaciones Notificacion[]
+
+  @@map("usuarios")
+}
+
+model Estudio {
+  id          String   @id @default(uuid())
+  nombre      String
+  slug        String   @unique
+  logo        String?
+  direccion   String?
+  telefono    String?
+  email       String?
+  activo      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  usuarios    Usuario[]
+  clientes    Cliente[]
+  expedientes Expediente[]
+
+  @@map("estudios")
+}
+
+model Cliente {
+  id            String   @id @default(uuid())
+  tipo          String   @default("PERSONA_FISICA")
+  nombre        String
+  apellido      String?
+  razonSocial   String?
+  dni           String?
+  cuit          String?
+  telefono      String?
+  email         String?
+  direccion     String?
+  ciudad        String?
+  provincia     String?
+  codigoPostal  String?
+  observaciones String?
+  notasInternas String?
+  prioridad     String   @default("MEDIA")
+  estado        String   @default("ACTIVO")
+  moroso        Boolean  @default(false)
+  activo        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  estudioId     String
+  estudio       Estudio  @relation(fields: [estudioId], references: [id])
+
+  contactos     Contacto[]
+  expedientes   Expediente[]
+  pagos         Pago[]
+  documentos    Documento[]
+
+  @@map("clientes")
+}
+
+model Contacto {
+  id        String   @id @default(uuid())
+  nombre    String
+  cargo     String?
+  telefono  String?
+  email     String?
+  principal Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  clienteId String
+  cliente   Cliente  @relation(fields: [clienteId], references: [id], onDelete: Cascade)
+
+  @@map("contactos")
+}
+
+model Expediente {
+  id               String    @id @default(uuid())
+  numero           String
+  caratula         String
+  fuero            String?
+  juzgado          String?
+  secretaria       String?
+  jurisdiccion     String?
+  estado           String    @default("ACTIVO")
+  estadoProcesal   String?
+  prioridad        String    @default("MEDIA")
+  descripcion      String?
+  etiquetas        String    @default("[]")
+  fechaInicio      DateTime  @default(now())
+  fechaCierre      DateTime?
+  rentabilidad     Float?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  estudioId        String
+  estudio          Estudio   @relation(fields: [estudioId], references: [id])
+
+  clienteId        String
+  cliente          Cliente   @relation(fields: [clienteId], references: [id])
+
+  abogadoId        String
+  abogado          Usuario   @relation(fields: [abogadoId], references: [id])
+
+  honorarios       Honorario[]
+  pagos            Pago[]
+  gastos           Gasto[]
+  actuaciones      Actuacion[]
+  documentos       Documento[]
+  recordatorios    Recordatorio[]
+  cuotas           Cuota[]
+  notificaciones   Notificacion[]
+
+  @@map("expedientes")
+}
+
+model Honorario {
+  id             String   @id @default(uuid())
+  montoTotal     Float
+  modalidad      String   @default("FIJO")
+  porcentaje     Float?
+  cuotas         Int      @default(1)
+  descripcion    String?
+  activo         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  expedienteId   String
+  expediente     Expediente @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+
+  pagos          Pago[]
+
+  @@map("honorarios")
+}
+
+model Cuota {
+  id            String   @id @default(uuid())
+  numero        Int
+  monto         Float
+  fechaVencimiento DateTime
+  fechaPago     DateTime?
+  estado        String   @default("PENDIENTE")
+  metodoPago    String?
+  comprobante   String?
+  observaciones String?
+  createdAt     DateTime @default(now())
+
+  expedienteId  String
+  expediente    Expediente @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+
+  pagoId        String?
+  pago          Pago?      @relation(fields: [pagoId], references: [id])
+
+  @@map("cuotas")
+}
+
+model Pago {
+  id             String   @id @default(uuid())
+  monto          Float
+  fecha          DateTime @default(now())
+  metodo         String   @default("TRANSFERENCIA")
+  tipo           String   @default("TOTAL")
+  comprobante    String?
+  observaciones  String?
+  createdAt      DateTime @default(now())
+
+  expedienteId   String
+  expediente     Expediente @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+
+  honorarioId    String?
+  honorario      Honorario? @relation(fields: [honorarioId], references: [id])
+
+  clienteId      String?
+  cliente        Cliente?   @relation(fields: [clienteId], references: [id])
+
+  registradoPorId String
+  registradoPor   Usuario    @relation(fields: [registradoPorId], references: [id])
+
+  cuotas         Cuota[]
+
+  @@map("pagos")
+}
+
+model Gasto {
+  id            String   @id @default(uuid())
+  concepto      String
+  monto         Float
+  fecha         DateTime @default(now())
+  tipo          String   @default("EXTRAORDINARIO")
+  comprobante   String?
+  observaciones String?
+  createdAt     DateTime @default(now())
+
+  expedienteId  String
+  expediente    Expediente @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+
+  registradoPorId String
+  registradoPor Usuario  @relation(fields: [registradoPorId], references: [id])
+
+  @@map("gastos")
+}
+
+model Actuacion {
+  id            String   @id @default(uuid())
+  tipo          String   @default("ESCRITO")
+  titulo        String
+  descripcion   String?
+  fecha         DateTime @default(now())
+  archivos      String   @default("[]")
+  createdAt     DateTime @default(now())
+
+  expedienteId  String
+  expediente    Expediente @relation(fields: [expedienteId], references: [id], onDelete: Cascade)
+
+  creadoPorId   String
+  creadoPor     Usuario    @relation(fields: [creadoPorId], references: [id])
+
+  @@map("actuaciones")
+}
+
+model Documento {
+  id            String     @id @default(uuid())
+  nombre        String
+  url           String
+  tipoMime      String?
+  tamano        Int?
+  etiquetas     String     @default("[]")
+  createdAt     DateTime   @default(now())
+
+  expedienteId  String?
+  expediente    Expediente? @relation(fields: [expedienteId], references: [id], onDelete: SetNull)
+
+  clienteId     String?
+  cliente       Cliente?   @relation(fields: [clienteId], references: [id], onDelete: SetNull)
+
+  subidoPorId   String
+  subidoPor     Usuario    @relation(fields: [subidoPorId], references: [id])
+
+  @@map("documentos")
+}
+
+model Recordatorio {
+  id            String     @id @default(uuid())
+  titulo        String
+  descripcion   String?
+  fechaInicio   DateTime
+  fechaFin      DateTime?
+  todoElDia     Boolean    @default(false)
+  completado    Boolean    @default(false)
+  tipo          String     @default("GENERAL")
+  createdAt     DateTime   @default(now())
+
+  expedienteId  String?
+  expediente    Expediente? @relation(fields: [expedienteId], references: [id], onDelete: SetNull)
+
+  usuarioId     String
+  usuario       Usuario    @relation(fields: [usuarioId], references: [id])
+
+  @@map("recordatorios")
+}
+
+model Notificacion {
+  id            String   @id @default(uuid())
+  titulo        String
+  mensaje       String
+  tipo          String   @default("GENERAL")
+  fecha         DateTime @default(now())
+  fechaVencimiento DateTime?
+  leida         Boolean  @default(false)
+  prioridad     String   @default("MEDIA")
+  activa        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+
+  expedienteId  String?
+  expediente    Expediente? @relation(fields: [expedienteId], references: [id], onDelete: SetNull)
+
+  usuarioId     String
+  usuario       Usuario    @relation(fields: [usuarioId], references: [id])
+
+  @@map("notificaciones")
+}
+
+model Auditoria {
+  id            String   @id @default(uuid())
+  accion        String
+  entidad       String
+  entidadId     String?
+  datosAnteriores String?
+  datosNuevos   String?
+  ip            String?
+  userAgent     String?
+  createdAt     DateTime @default(now())
+
+  usuarioId     String
+  usuario       Usuario  @relation(fields: [usuarioId], references: [id])
+
+  @@map("auditorias")
+}

@@ -1,0 +1,33 @@
+'use client';
+
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Upload, FileText } from 'lucide-react';
+
+export default function DocumentosPage() {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Documentos</h1>
+          <p className="text-muted-foreground">Gestión documental por expediente</p>
+        </div>
+        <Button><Upload className="mr-2 h-4 w-4" />Subir Documento</Button>
+      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Archivos del Estudio</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
+            <div className="text-center">
+              <FileText className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+              <p className="text-muted-foreground">Arrastre archivos aquí o use el botón de subida</p>
+              <p className="text-xs text-muted-foreground mt-2">PDF, DOCX, imágenes admitidas</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
