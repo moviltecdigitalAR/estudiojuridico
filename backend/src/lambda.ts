@@ -1,3 +1,19 @@
+// Netlify Database expone la cadena de conexion con permisos completos
+// via getConnectionString() (no siempre esta en process.env directamente).
+// Prisma espera la variable DATABASE_URL.
+import { getConnectionString } from '@netlify/database';
+
+if (!process.env.DATABASE_URL) {
+  try {
+    const netlifyDbUrl = process.env.NETLIFY_DB_URL || getConnectionString();
+    if (netlifyDbUrl) {
+      process.env.DATABASE_URL = netlifyDbUrl;
+    }
+  } catch {
+    // Sin Netlify Database disponible (ej. entorno local): se usa DATABASE_URL del .env
+  }
+}
+
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { ExpressAdapter } from '@nestjs/platform-express';

@@ -36,3 +36,6 @@ backend/prisma/generated/
 .gh_askpass.cmd
 .push_temp.js
 
+
+# Local Netlify folder
+.netlify

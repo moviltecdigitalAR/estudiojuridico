@@ -11,6 +11,8 @@ let schema = fs.readFileSync(schemaPath, 'utf8');
 schema = schema.replace(/provider\s*=\s*"sqlite"/, 'provider = "postgresql"');
 fs.writeFileSync(schemaPath, schema);
 
+// NETLIFY_DB_URL tiene permisos completos (lectura/escritura/DDL).
+// NETLIFY_DATABASE_URL es de solo lectura y NO debe usarse para migraciones.
 const dbUrl = process.env.NETLIFY_DB_URL || process.env.DATABASE_URL;
 
 if (!dbUrl) {

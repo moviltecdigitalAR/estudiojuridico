@@ -9,7 +9,13 @@
 [functions]
   node_bundler = "esbuild"
   included_files = ["dist/**", "node_modules/.prisma/client/**"]
-  external_node_modules = ["@prisma/client", ".prisma/client"]
+  external_node_modules = [
+    "@prisma/client",
+    ".prisma/client",
+    "@nestjs/websockets",
+    "@nestjs/microservices",
+    "class-transformer",
+  ]
 
 [[redirects]]
   from = "/api/*"
