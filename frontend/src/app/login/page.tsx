@@ -22,6 +22,16 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError('');
+
+    const EMAIL_PERMITIDO = 'socio@perezasociados.com';
+    const PASSWORD_PERMITIDO = 'password123';
+
+    if (email !== EMAIL_PERMITIDO || password !== PASSWORD_PERMITIDO) {
+      setError('Usuario bloqueado. Solo el administrador puede ingresar.');
+      setLoading(false);
+      return;
+    }
+
     try {
       const { data } = await api.post('/auth/login', { email, password });
       setAuth(data.user, data.accessToken);
@@ -43,7 +53,7 @@ export default function LoginPage() {
         </div>
         <Card>
           <CardHeader className="space-y-1">
-            <CardTitle className="text-2xl text-center">LexFlow</CardTitle>
+            <CardTitle className="text-2xl text-center">Estudio Jurídico San Juan</CardTitle>
             <CardDescription className="text-center">
               Sistema integral de gestión jurídica
             </CardDescription>

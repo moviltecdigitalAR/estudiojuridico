@@ -20,7 +20,7 @@ async function main() {
   await prisma.estudio.deleteMany();
 
   const estudio = await prisma.estudio.create({
-    data: { nombre: 'Estudio Jurídico Perez & Asociados', slug: 'perez-asociados', direccion: 'Av. Corrientes 1234, Piso 5, CABA', telefono: '+54 11 1234-5678', email: 'contacto@perezasociados.com' },
+    data: { nombre: 'Estudio Jurídico San Juan', slug: 'estudio-juridico-san-juan', direccion: 'Av. Corrientes 1234, Piso 5, CABA', telefono: '+54 11 1234-5678', email: 'contacto@estudiojuridicosanjuan.com' },
   });
 
   const hash = await bcrypt.hash('password123', 10);

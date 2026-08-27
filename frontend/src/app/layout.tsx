@@ -6,8 +6,8 @@ import './globals.css';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'LexFlow - Gestión Jurídica',
-  description: 'Sistema integral de gestión para estudios jurídicos',
+  title: 'Estudio Jurídico San Juan - Gestión Jurídica',
+  description: 'Sistema integral de gestión para Estudio Jurídico San Juan',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

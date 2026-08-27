@@ -1,6 +1,6 @@
-# LexFlow - Sistema de Gestión Jurídica Enterprise
+# Estudio Jurídico San Juan - Sistema de Gestión Jurídica Enterprise
 
-SaaS LegalTech moderno para estudios jurídicos y abogados independientes de Argentina y Latinoamérica.
+Sistema de gestión integral para Estudio Jurídico San Juan.
 
 ## Stack Tecnológico
 
@@ -67,18 +67,43 @@ SaaS LegalTech moderno para estudios jurídicos y abogados independientes de Arg
 
 ### Credenciales Demo
 
-- Email: `admin@lexflow.com`
+Por seguridad, el login está restringido a un único usuario administrador:
+
+- Email: `socio@perezasociados.com`
 - Contraseña: `password123`
+
+Cualquier otro intento de login muestra "Usuario bloqueado".
 
 ## Arquitectura
 
 ```
-lexflow-monorepo/
-├── backend/         # NestJS API
+estudiojuridico/
+├── backend/         # NestJS API (Prisma + SQLite local / PostgreSQL en Netlify)
 ├── frontend/        # Next.js App
-├── prisma/          # Schema y seeders
 └── docker-compose.yml
 ```
+
+## Deploy en Netlify
+
+El proyecto se despliega como **dos sitios Netlify separados** dentro del mismo repositorio:
+
+### 1. Backend (API + Netlify Database)
+
+1. En Netlify: **Add new site → Import from Git** → seleccionar este repositorio.
+2. **Base directory:** `backend`
+3. Build command y funciones ya están definidos en `backend/netlify.toml`.
+4. Ir a **Project → Database** y habilitar **Netlify Database** (Postgres/Neon). Esto inyecta automáticamente `NETLIFY_DB_URL` en builds y funciones — no hace falta pegar ningún connection string a mano.
+5. Configurar variables de entorno del site: `JWT_SECRET`, `JWT_REFRESH_SECRET`, `FRONTEND_URL` (URL del sitio frontend, se completa después del paso 2).
+6. Deploy. El build ejecuta `prepare-production.js` (cambia el datasource a PostgreSQL y toma `NETLIFY_DB_URL`), sincroniza el esquema con `prisma db push` y compila con `nest build`.
+7. Copiar la URL del sitio backend (ej. `https://estudiojuridico-api.netlify.app`).
+
+### 2. Frontend
+
+1. **Add new site → Import from Git** → mismo repositorio.
+2. **Base directory:** `frontend`
+3. Variable de entorno: `NEXT_PUBLIC_API_URL` = URL del sitio backend del paso anterior.
+4. Deploy (usa `@netlify/plugin-nextjs`, detectado automáticamente).
+5. Volver al site del backend y actualizar `FRONTEND_URL` con la URL final del frontend, luego re-deploy el backend para que CORS quede correcto.
 
 ## Scripts Disponibles
 
@@ -95,4 +120,4 @@ Ver `.env.example` para la lista completa de variables requeridas.
 
 ## Licencia
 
-Privado - LexFlow Systems
+Privado - Estudio Jurídico San Juan

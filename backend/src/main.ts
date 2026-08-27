@@ -34,7 +34,7 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('LexFlow API')
+    .setTitle('Estudio Jurídico San Juan API')
     .setDescription('API de gestión jurídica enterprise')
     .setVersion('1.0')
     .addBearerAuth()
@@ -44,6 +44,6 @@ async function bootstrap() {
 
   const port = process.env.PORT || 4000;
   await app.listen(port);
-  console.log(`LexFlow backend running on port ${port}`);
+  console.log(`Estudio Jurídico San Juan backend running on port ${port}`);
 }
 bootstrap();

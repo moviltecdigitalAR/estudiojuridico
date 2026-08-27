@@ -6,8 +6,30 @@ export class FinanzasService {
   constructor(private prisma: PrismaService) {}
 
   // Honorarios
-  createHonorario(data: any) {
-    return this.prisma.honorario.create({ data });
+  async createHonorario(data: any) {
+    const { expedienteId, montoTotal, cuotas = 1, ...rest } = data;
+    const honorario = await this.prisma.honorario.create({
+      data: { expedienteId, montoTotal, cuotas, ...rest },
+    });
+
+    if (cuotas >= 1) {
+      const montoCuota = Math.round((montoTotal / cuotas) * 100) / 100;
+      const hoy = new Date();
+      for (let i = 0; i < cuotas; i++) {
+        const vencimiento = new Date(hoy);
+        vencimiento.setDate(vencimiento.getDate() + (i + 1) * 30);
+        await this.prisma.cuota.create({
+          data: {
+            numero: i + 1,
+            monto: i === cuotas - 1 ? montoTotal - montoCuota * (cuotas - 1) : montoCuota,
+            fechaVencimiento: vencimiento,
+            expedienteId,
+          },
+        });
+      }
+    }
+
+    return honorario;
   }
 
   findHonorariosByExpediente(expedienteId: string) {

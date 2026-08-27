@@ -13,7 +13,7 @@ import {
   LayoutDashboard, Users, FolderOpen, DollarSign, Calendar, FileText, Settings, LogOut, Scale, Moon, Sun, Bell, Shield,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -32,14 +32,22 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router = useRouter();
   const { user, logout } = useAuthStore();
   const { theme, setTheme } = useTheme();
+  const [hasHydrated, setHasHydrated] = useState(false);
 
   useEffect(() => {
+    const unsub = useAuthStore.persist.onFinishHydration(() => setHasHydrated(true));
+    if (useAuthStore.persist.hasHydrated()) setHasHydrated(true);
+    return unsub;
+  }, []);
+
+  useEffect(() => {
+    if (!hasHydrated) return;
     const token = localStorage.getItem('accessToken');
-    if (!token || !user?.estudioId) {
+    if (!token) {
       logout();
       router.push('/login');
     }
-  }, [user, logout, router]);
+  }, [hasHydrated, logout, router]);
 
   const handleLogout = () => {
     logout();
@@ -53,7 +61,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className="bg-primary text-primary-foreground p-2 rounded-lg">
             <Scale className="h-6 w-6" />
           </div>
-          <span className="text-xl font-bold tracking-tight">LexFlow</span>
+          <span className="text-sm font-bold tracking-tight leading-snug">Estudio Jurídico<br />San Juan</span>
         </div>
         <nav className="flex-1 px-4 space-y-1">
           {navItems.map((item) => {
@@ -96,7 +104,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <header className="h-16 border-b bg-card flex items-center justify-between px-6">
           <div className="md:hidden flex items-center gap-3">
             <Scale className="h-6 w-6 text-primary" />
-            <span className="font-bold">LexFlow</span>
+            <span className="font-bold text-sm">Estudio Jurídico San Juan</span>
           </div>
           <div className="flex items-center gap-3 ml-auto">
             <Button variant="ghost" size="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
