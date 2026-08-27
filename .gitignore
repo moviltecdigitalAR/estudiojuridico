@@ -29,3 +29,10 @@ Thumbs.db
 
 # Prisma generated
 backend/prisma/generated/
+
+# Temp credentials - never commit
+.gh_token.tmp
+.netlify_token.tmp
+.gh_askpass.cmd
+.push_temp.js
+
