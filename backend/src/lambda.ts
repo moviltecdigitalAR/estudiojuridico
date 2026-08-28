@@ -53,6 +53,8 @@ const bootstrap = async () => {
     }),
   );
 
+  app.setGlobalPrefix('api');
+
   const config = new DocumentBuilder()
     .setTitle('Estudio Jurídico San Juan API')
     .setDescription('API de gestión jurídica enterprise')
@@ -60,7 +62,7 @@ const bootstrap = async () => {
     .addBearerAuth()
     .build();
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
+  SwaggerModule.setup('docs', app, document);
 
   await app.init();
   return server;

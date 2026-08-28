@@ -24,46 +24,11 @@
   status = 200
 
 [[redirects]]
-  from = "/auth/*"
-  to = "/.netlify/functions/api/auth/:splat"
+  from = "/docs"
+  to = "/.netlify/functions/api/docs"
   status = 200
 
 [[redirects]]
-  from = "/clientes/*"
-  to = "/.netlify/functions/api/clientes/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/expedientes/*"
-  to = "/.netlify/functions/api/expedientes/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/finanzas/*"
-  to = "/.netlify/functions/api/finanzas/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/notificaciones/*"
-  to = "/.netlify/functions/api/notificaciones/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/usuarios/*"
-  to = "/.netlify/functions/api/usuarios/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/actuaciones/*"
-  to = "/.netlify/functions/api/actuaciones/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/documentos/*"
-  to = "/.netlify/functions/api/documentos/:splat"
-  status = 200
-
-[[redirects]]
-  from = "/auditoria/*"
-  to = "/.netlify/functions/api/auditoria/:splat"
+  from = "/docs/*"
+  to = "/.netlify/functions/api/docs/:splat"
   status = 200
