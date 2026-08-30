@@ -71,7 +71,9 @@ let cachedHandler: any;
 export const handler = async (event: any, context: any) => {
   if (!cachedHandler) {
     const server = await bootstrap();
-    cachedHandler = serverless(server);
+    cachedHandler = serverless(server, {
+      basePath: '/.netlify/functions/api',
+    });
   }
   return cachedHandler(event, context);
 };
