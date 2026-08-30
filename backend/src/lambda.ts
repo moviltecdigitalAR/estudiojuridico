@@ -53,8 +53,6 @@ const bootstrap = async () => {
     }),
   );
 
-  app.setGlobalPrefix('api');
-
   const config = new DocumentBuilder()
     .setTitle('Estudio Jurídico San Juan API')
     .setDescription('API de gestión jurídica enterprise')
