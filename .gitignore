@@ -39,3 +39,4 @@ backend/prisma/generated/
 
 # Local Netlify folder
 .netlify
+backend/netlify/database/migrations/
