@@ -13,21 +13,28 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/components/ui/toast';
 import api from '@/lib/api';
-import { Plus, Search, AlertTriangle } from 'lucide-react';
+import { Plus, Search, AlertTriangle, Loader2 } from 'lucide-react';
 
 export default function ClientesPage() {
+  const { addToast } = useToast();
   const [clientes, setClientes] = useState<any[]>([]);
   const [busqueda, setBusqueda] = useState('');
   const [open, setOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({ tipo: 'PERSONA_FISICA', nombre: '', apellido: '', razonSocial: '', dni: '', cuit: '', telefono: '', email: '', direccion: '', ciudad: '', provincia: '', prioridad: 'MEDIA', observaciones: '', notasInternas: '' });
 
   const fetchClientes = () => api.get('/clientes').then((r) => setClientes(r.data));
 
   useEffect(() => { fetchClientes(); }, []);
 
+  const resetForm = () => setForm({ tipo: 'PERSONA_FISICA', nombre: '', apellido: '', razonSocial: '', dni: '', cuit: '', telefono: '', email: '', direccion: '', ciudad: '', provincia: '', prioridad: 'MEDIA', observaciones: '', notasInternas: '' });
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     try {
       const payload: any = {};
       Object.entries(form).forEach(([k, v]) => {
@@ -35,11 +42,18 @@ export default function ClientesPage() {
       });
       await api.post('/clientes', payload);
       setOpen(false);
-      setForm({ tipo: 'PERSONA_FISICA', nombre: '', apellido: '', razonSocial: '', dni: '', cuit: '', telefono: '', email: '', direccion: '', ciudad: '', provincia: '', prioridad: 'MEDIA', observaciones: '', notasInternas: '' });
+      resetForm();
       fetchClientes();
+      addToast({ title: 'Cliente creado', description: 'El cliente se guardó correctamente.' });
     } catch (err: any) {
       const msg = err.response?.data?.message;
-      alert('Error al crear cliente: ' + (Array.isArray(msg) ? msg.join(', ') : msg || err.message));
+      addToast({
+        title: 'Error al crear cliente',
+        description: Array.isArray(msg) ? msg.join(', ') : msg || err.message,
+        variant: 'destructive',
+      });
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -111,7 +125,7 @@ export default function ClientesPage() {
       </Card>
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg" onPointerDownOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>Nuevo Cliente</DialogTitle>
             <DialogDescription>Complete los datos del cliente</DialogDescription>
@@ -186,9 +200,12 @@ export default function ClientesPage() {
             </div>
             <div className="space-y-2">
               <Label>Observaciones</Label>
-              <Input value={form.observaciones} onChange={(e) => setForm({ ...form, observaciones: e.target.value })} />
+              <Textarea value={form.observaciones} onChange={(e) => setForm({ ...form, observaciones: e.target.value })} rows={3} />
             </div>
-            <Button type="submit" className="w-full">Guardar Cliente</Button>
+            <Button type="submit" className="w-full" disabled={saving}>
+              {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Guardar Cliente
+            </Button>
           </form>
         </DialogContent>
       </Dialog>

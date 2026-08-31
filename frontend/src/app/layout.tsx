@@ -10,12 +10,16 @@ export const metadata: Metadata = {
   description: 'Sistema integral de gestión para Estudio Jurídico San Juan',
 };
 
+import { ToastProvider } from '@/components/ui/toast';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" suppressHydrationWarning>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <ToastProvider>
+            {children}
+          </ToastProvider>
         </ThemeProvider>
       </body>
     </html>
