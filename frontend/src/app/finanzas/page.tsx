@@ -249,11 +249,11 @@ export default function FinanzasPage() {
         </TabsList>
 
         <TabsContent value="expedientes">
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>Rentabilidad por Expediente</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -290,8 +290,8 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="honorarios">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Card>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Card className="overflow-hidden">
               <CardHeader>
                 <CardTitle>Registrar Honorarios</CardTitle>
               </CardHeader>
@@ -377,7 +377,7 @@ export default function FinanzasPage() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="overflow-hidden">
               <CardHeader>
                 <CardTitle>Honorarios registrados</CardTitle>
               </CardHeader>
@@ -410,11 +410,11 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="cuotas">
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>Control de Cuotas</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -461,11 +461,11 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="pagos">
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader>
               <CardTitle>Historial de Pagos</CardTitle>
             </CardHeader>
-            <CardContent>
+            <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -493,12 +493,12 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="gastos">
-          <Card>
+          <Card className="overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Gastos del Estudio</CardTitle>
               <Button onClick={() => setGastoOpen(true)}>Registrar gasto</Button>
             </CardHeader>
-            <CardContent>
+            <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
