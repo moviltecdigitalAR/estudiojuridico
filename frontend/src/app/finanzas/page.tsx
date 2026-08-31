@@ -12,10 +12,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/components/ui/toast';
 import api from '@/lib/api';
-import { DollarSign, TrendingUp, ArrowDownRight, ArrowUpRight, CreditCard } from 'lucide-react';
+import { DollarSign, TrendingUp, ArrowDownRight, ArrowUpRight, CreditCard, Loader2 } from 'lucide-react';
 
 export default function FinanzasPage() {
+  const { addToast } = useToast();
   const [resumen, setResumen] = useState<any>(null);
   const [expedientes, setExpedientes] = useState<any[]>([]);
   const [honorarios, setHonorarios] = useState<any[]>([]);
@@ -39,10 +42,29 @@ export default function FinanzasPage() {
     comprobante: '',
     observaciones: '',
   });
+  const [gastoOpen, setGastoOpen] = useState(false);
+  const [gastoLoading, setGastoLoading] = useState(false);
+  const [gastoForm, setGastoForm] = useState({
+    expedienteId: '',
+    concepto: '',
+    monto: '',
+    tipo: 'EXTRAORDINARIO',
+    observaciones: '',
+  });
+
+  const cargarDatos = async () => {
+    const [rResumen, rExp] = await Promise.all([
+      api.get('/finanzas/resumen/estudio'),
+      api.get('/expedientes'),
+    ]);
+    setResumen(rResumen.data);
+    setExpedientes(rExp.data);
+  };
 
   useEffect(() => {
-    api.get('/finanzas/resumen/estudio').then((r) => setResumen(r.data));
-    api.get('/expedientes').then((r) => setExpedientes(r.data));
+    api.patch('/finanzas/cuotas/actualizar-vencidas')
+      .then(() => cargarDatos())
+      .catch(() => cargarDatos());
   }, []);
 
   useEffect(() => {
@@ -82,11 +104,15 @@ export default function FinanzasPage() {
         porcentaje: '',
         descripcion: '',
       });
-      const r = await api.get('/expedientes');
-      setExpedientes(r.data);
+      await cargarDatos();
+      addToast({ title: 'Honorarios registrados', description: 'Se generaron las cuotas correspondientes.' });
     } catch (err: any) {
       const msg = err.response?.data?.message;
-      alert('Error al registrar honorarios: ' + (Array.isArray(msg) ? msg.join(', ') : msg || err.message));
+      addToast({
+        title: 'Error al registrar honorarios',
+        description: Array.isArray(msg) ? msg.join(', ') : msg || err.message,
+        variant: 'destructive',
+      });
     } finally {
       setLoadingHonorario(false);
     }
@@ -125,13 +151,45 @@ export default function FinanzasPage() {
         pagoId: pago.data.id,
       });
       setPagoOpen(false);
-      const r = await api.get('/expedientes');
-      setExpedientes(r.data);
+      await cargarDatos();
+      addToast({ title: 'Pago registrado', description: 'La cuota fue marcada como pagada.' });
     } catch (err: any) {
       const msg = err.response?.data?.message;
-      alert('Error al pagar cuota: ' + (Array.isArray(msg) ? msg.join(', ') : msg || err.message));
+      addToast({
+        title: 'Error al registrar pago',
+        description: Array.isArray(msg) ? msg.join(', ') : msg || err.message,
+        variant: 'destructive',
+      });
     } finally {
       setPagoLoading(false);
+    }
+  };
+
+  const handleGastoSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!gastoForm.expedienteId) return;
+    setGastoLoading(true);
+    try {
+      await api.post('/finanzas/gastos', {
+        expedienteId: gastoForm.expedienteId,
+        concepto: gastoForm.concepto,
+        monto: Number(gastoForm.monto),
+        tipo: gastoForm.tipo,
+        observaciones: gastoForm.observaciones || undefined,
+      });
+      setGastoOpen(false);
+      setGastoForm({ expedienteId: '', concepto: '', monto: '', tipo: 'EXTRAORDINARIO', observaciones: '' });
+      await cargarDatos();
+      addToast({ title: 'Gasto registrado', description: 'El gasto fue agregado al expediente.' });
+    } catch (err: any) {
+      const msg = err.response?.data?.message;
+      addToast({
+        title: 'Error al registrar gasto',
+        description: Array.isArray(msg) ? msg.join(', ') : msg || err.message,
+        variant: 'destructive',
+      });
+    } finally {
+      setGastoLoading(false);
     }
   };
 
@@ -312,7 +370,8 @@ export default function FinanzasPage() {
                     />
                   </div>
                   <Button type="submit" className="w-full" disabled={loadingHonorario}>
-                    {loadingHonorario ? 'Guardando...' : 'Guardar honorarios'}
+                    {loadingHonorario && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Guardar honorarios
                   </Button>
                 </form>
               </CardContent>
@@ -435,8 +494,9 @@ export default function FinanzasPage() {
 
         <TabsContent value="gastos">
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Gastos del Estudio</CardTitle>
+              <Button onClick={() => setGastoOpen(true)}>Registrar gasto</Button>
             </CardHeader>
             <CardContent>
               <Table>
@@ -444,6 +504,7 @@ export default function FinanzasPage() {
                   <TableRow>
                     <TableHead>Expediente</TableHead>
                     <TableHead>Concepto</TableHead>
+                    <TableHead>Tipo</TableHead>
                     <TableHead>Monto</TableHead>
                     <TableHead>Fecha</TableHead>
                   </TableRow>
@@ -454,6 +515,7 @@ export default function FinanzasPage() {
                       <TableRow key={g.id}>
                         <TableCell>{exp.numero}</TableCell>
                         <TableCell>{g.concepto}</TableCell>
+                        <TableCell><Badge variant="outline">{g.tipo}</Badge></TableCell>
                         <TableCell>${Number(g.monto).toLocaleString('es-AR')}</TableCell>
                         <TableCell>{new Date(g.fecha).toLocaleDateString('es-AR')}</TableCell>
                       </TableRow>
@@ -467,7 +529,7 @@ export default function FinanzasPage() {
       </Tabs>
 
       <Dialog open={pagoOpen} onOpenChange={setPagoOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-lg" onPointerDownOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>Registrar pago de cuota</DialogTitle>
             <DialogDescription>Expediente {pagoForm.expedienteNumero}</DialogDescription>
@@ -499,12 +561,66 @@ export default function FinanzasPage() {
             </div>
             <div className="space-y-2">
               <Label>Observaciones</Label>
-              <Input value={pagoForm.observaciones}
+              <Textarea value={pagoForm.observaciones}
                 onChange={(e) => setPagoForm({ ...pagoForm, observaciones: e.target.value })}
-                placeholder="Notas del pago" />
+                placeholder="Notas del pago" rows={3} />
             </div>
             <Button type="submit" className="w-full" disabled={pagoLoading}>
-              {pagoLoading ? 'Guardando...' : 'Registrar pago'}
+              {pagoLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Registrar pago
+            </Button>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={gastoOpen} onOpenChange={setGastoOpen}>
+        <DialogContent className="max-w-lg" onPointerDownOutside={(e) => e.preventDefault()}>
+          <DialogHeader>
+            <DialogTitle>Registrar gasto</DialogTitle>
+            <DialogDescription>Asocie el gasto a un expediente</DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleGastoSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label>Expediente</Label>
+              <Select value={gastoForm.expedienteId} onValueChange={(v) => setGastoForm({ ...gastoForm, expedienteId: v })} required>
+                <SelectTrigger><SelectValue placeholder="Seleccionar expediente" /></SelectTrigger>
+                <SelectContent>
+                  {expedientesOrdenados.map((exp) => (
+                    <SelectItem key={exp.id} value={exp.id}>
+                      {exp.numero} — {exp.cliente?.nombre} {exp.cliente?.apellido}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label>Concepto</Label>
+                <Input value={gastoForm.concepto} onChange={(e) => setGastoForm({ ...gastoForm, concepto: e.target.value })} required />
+              </div>
+              <div className="space-y-2">
+                <Label>Monto</Label>
+                <Input type="number" min="0" value={gastoForm.monto} onChange={(e) => setGastoForm({ ...gastoForm, monto: e.target.value })} required />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label>Tipo</Label>
+              <Select value={gastoForm.tipo} onValueChange={(v) => setGastoForm({ ...gastoForm, tipo: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {['TASA_JUSTICIA', 'PERICIA', 'BONO', 'MOVILIDAD', 'SELLADO', 'IMPUESTO', 'EXTRAORDINARIO'].map((t) => (
+                    <SelectItem key={t} value={t}>{t.replace(/_/g, ' ')}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label>Observaciones</Label>
+              <Textarea value={gastoForm.observaciones} onChange={(e) => setGastoForm({ ...gastoForm, observaciones: e.target.value })} rows={3} />
+            </div>
+            <Button type="submit" className="w-full" disabled={gastoLoading}>
+              {gastoLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Guardar gasto
             </Button>
           </form>
         </DialogContent>

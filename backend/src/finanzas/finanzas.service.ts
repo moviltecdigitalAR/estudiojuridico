@@ -51,6 +51,18 @@ export class FinanzasService {
     });
   }
 
+  async actualizarCuotasVencidas() {
+    const ahora = new Date();
+    const { count } = await this.prisma.cuota.updateMany({
+      where: {
+        estado: 'PENDIENTE',
+        fechaVencimiento: { lt: ahora },
+      },
+      data: { estado: 'VENCIDA' },
+    });
+    return { actualizadas: count };
+  }
+
   async pagarCuota(cuotaId: string, data: any) {
     const cuota = await this.prisma.cuota.update({
       where: { id: cuotaId },

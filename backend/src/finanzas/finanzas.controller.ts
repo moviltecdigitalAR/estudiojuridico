@@ -19,6 +19,11 @@ export class FinanzasController {
     return this.service.findHonorariosByExpediente(id);
   }
 
+  @Patch('cuotas/actualizar-vencidas')
+  actualizarCuotasVencidas() {
+    return this.service.actualizarCuotasVencidas();
+  }
+
   @Post('cuotas')
   createCuota(@Body() dto: any) {
     return this.service.createCuota(dto);
