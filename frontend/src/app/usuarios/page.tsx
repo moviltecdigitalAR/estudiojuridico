@@ -54,10 +54,11 @@ export default function UsuariosPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="page-shell space-y-7">
+      <div className="page-header flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Abogados y Personal</h1>
+          <span className="eyebrow">Estructura del estudio</span>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Abogados y Personal</h1>
           <p className="text-muted-foreground">Gestión del equipo del estudio</p>
         </div>
         {canManage && (

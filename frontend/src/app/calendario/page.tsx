@@ -6,9 +6,10 @@ import { CalendarDays, Clock } from 'lucide-react';
 
 export default function CalendarioPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Agenda Jurídica</h1>
+    <div className="page-shell space-y-7">
+      <div className="page-header">
+        <span className="eyebrow">Organización del estudio</span>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Agenda Jurídica</h1>
         <p className="text-muted-foreground">Calendario de audiencias, vencimientos y recordatorios</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">

@@ -10,9 +10,10 @@ export default function ConfiguracionPage() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Configuración</h1>
+    <div className="page-shell space-y-7">
+      <div className="page-header">
+        <span className="eyebrow">Preferencias</span>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Configuración</h1>
         <p className="text-muted-foreground">Preferencias del sistema</p>
       </div>
       <Card>

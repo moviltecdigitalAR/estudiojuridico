@@ -194,14 +194,15 @@ export default function FinanzasPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Finanzas</h1>
+    <div className="page-shell space-y-7">
+      <div className="page-header">
+        <span className="eyebrow">Control económico</span>
+        <h1 className="font-display text-3xl font-semibold tracking-tight">Finanzas</h1>
         <p className="text-muted-foreground">Control de honorarios, pagos, gastos y rentabilidad</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="metric-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Pactado</CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
@@ -210,7 +211,7 @@ export default function FinanzasPage() {
             <div className="text-2xl font-bold">${resumen?.totalPactado?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-success">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Cobrado</CardTitle>
             <ArrowUpRight className="h-4 w-4 text-emerald-500" />
@@ -219,7 +220,7 @@ export default function FinanzasPage() {
             <div className="text-2xl font-bold">${resumen?.totalCobrado?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-warning">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Saldo Pendiente</CardTitle>
             <ArrowDownRight className="h-4 w-4 text-amber-500" />
@@ -228,7 +229,7 @@ export default function FinanzasPage() {
             <div className="text-2xl font-bold">${resumen?.saldoPendiente?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-accent">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Rentabilidad</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />

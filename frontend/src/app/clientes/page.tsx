@@ -64,10 +64,11 @@ export default function ClientesPage() {
   );
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="page-shell space-y-7">
+      <div className="page-header flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Clientes</h1>
+          <span className="eyebrow">Relaciones del estudio</span>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Clientes</h1>
           <p className="text-muted-foreground">Gestión de clientes y empresas</p>
         </div>
         <Button onClick={() => setOpen(true)}>
@@ -75,7 +76,7 @@ export default function ClientesPage() {
         </Button>
       </div>
 
-      <Card>
+      <Card className="overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-4">
             <Search className="h-4 w-4 text-muted-foreground" />

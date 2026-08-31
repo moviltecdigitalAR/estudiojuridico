@@ -13,7 +13,7 @@ import {
 } from 'recharts';
 import { useAuthStore } from '@/store/authStore';
 
-const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444'];
+const COLORS = ['hsl(var(--primary))', 'hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--destructive))'];
 
 export default function DashboardPage() {
   const { user } = useAuthStore();
@@ -38,10 +38,11 @@ export default function DashboardPage() {
     : [];
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="page-shell space-y-7">
+      <div className="page-header flex items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+          <span className="eyebrow">Vista general</span>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Dashboard</h1>
           <p className="text-muted-foreground">Bienvenido, {user?.nombre} {user?.apellido}</p>
         </div>
         {notificaciones.filter((n) => !n.leida).length > 0 && (
@@ -53,7 +54,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card>
+        <Card className="metric-card">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Expedientes Activos</CardTitle>
             <Briefcase className="h-4 w-4 text-muted-foreground" />
@@ -62,7 +63,7 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">{stats?.totalExpedientes || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-success">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Cobrado</CardTitle>
             <DollarSign className="h-4 w-4 text-emerald-500" />
@@ -71,7 +72,7 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">${stats?.totalCobrado?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-warning">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Saldo Pendiente</CardTitle>
             <AlertTriangle className="h-4 w-4 text-amber-500" />
@@ -80,7 +81,7 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">${stats?.saldoPendiente?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="metric-card metric-card-accent">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Rentabilidad</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
