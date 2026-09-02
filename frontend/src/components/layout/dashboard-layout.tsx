@@ -58,7 +58,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="hidden w-[17.5rem] shrink-0 flex-col border-r border-border/70 bg-card/70 md:flex">
+      <aside className="dashboard-sidebar hidden w-[17.5rem] shrink-0 flex-col border-r border-border/70 md:flex">
         <div className="flex h-20 items-center gap-3 border-b border-border/60 px-6">
           <div className="brand-mark h-11 w-11">
             <Scale className="h-5 w-5" strokeWidth={1.7} />
@@ -88,6 +88,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 )}
                 <Link
                   href={item.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
                     'group relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-sm font-semibold transition-all duration-200',
                     active
@@ -127,7 +128,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="flex min-h-16 items-center justify-between border-b border-border/70 bg-card/80 px-4 backdrop-blur-md md:min-h-20 md:px-8">
+        <header className="dashboard-header flex min-h-16 items-center justify-between border-b border-border/70 bg-card px-4 md:min-h-20 md:px-8">
           <div className="flex items-center gap-3">
             <div className="brand-mark h-9 w-9 md:hidden">
               <Scale className="h-4 w-4" strokeWidth={1.7} />
@@ -163,7 +164,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </div>
         </header>
         <main className="app-main flex-1 overflow-auto p-4 pb-24 md:p-8 md:pb-8">{children}</main>
-        <nav className="mobile-nav fixed inset-x-0 bottom-0 z-40 overflow-x-auto border-t border-border/70 bg-card/95 p-2 backdrop-blur-md md:hidden">
+        <nav className="mobile-nav fixed inset-x-0 bottom-0 z-40 overflow-x-auto border-t border-border/70 bg-card p-2 md:hidden">
           <div className="flex min-w-max items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -172,6 +173,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={active ? 'page' : undefined}
                   className={cn(
                     'flex min-w-[4.5rem] flex-1 flex-col items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[0.64rem] font-semibold transition-colors',
                     active ? 'bg-primary/10 text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground'

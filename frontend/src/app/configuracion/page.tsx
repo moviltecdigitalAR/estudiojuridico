@@ -17,7 +17,7 @@ export default function ConfiguracionPage() {
         <p className="text-muted-foreground">Preferencias del sistema</p>
       </div>
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-border/60">
           <CardTitle>Apariencia</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">

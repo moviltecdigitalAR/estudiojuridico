@@ -4,33 +4,33 @@
 
 @layer base {
   :root {
-    --background: 216 33% 97%;
-    --foreground: 222 47% 11%;
+    --background: 220 24% 97%;
+    --foreground: 222 42% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 222 42% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 217 74% 37%;
+    --popover-foreground: 222 42% 12%;
+    --primary: 221 62% 29%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 216 30% 93%;
-    --secondary-foreground: 222 47% 14%;
-    --muted: 216 26% 94%;
-    --muted-foreground: 218 15% 43%;
-    --accent: 42 66% 92%;
-    --accent-foreground: 36 60% 23%;
+    --secondary: 220 22% 93%;
+    --secondary-foreground: 222 42% 16%;
+    --muted: 220 22% 94%;
+    --muted-foreground: 218 15% 42%;
+    --accent: 42 67% 91%;
+    --accent-foreground: 36 61% 24%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 216 24% 87%;
-    --input: 216 24% 82%;
-    --ring: 217 74% 37%;
-    --navy: 222 47% 12%;
-    --gold: 42 67% 70%;
+    --border: 220 19% 87%;
+    --input: 220 20% 80%;
+    --ring: 221 62% 29%;
+    --navy: 222 48% 12%;
+    --gold: 42 68% 64%;
     --overlay: 222 47% 8%;
     --success: 158 64% 42%;
     --warning: 39 92% 52%;
     --radius: 0.875rem;
-    --shadow-card: 0 10px 30px hsl(222 32% 16% / 0.06), 0 1px 3px hsl(222 32% 16% / 0.05);
-    --shadow-elevated: 0 18px 45px hsl(222 32% 16% / 0.12), 0 2px 8px hsl(222 32% 16% / 0.06);
+    --shadow-card: 0 1px 2px hsl(222 42% 12% / 0.04), 0 8px 24px hsl(222 42% 12% / 0.055);
+    --shadow-elevated: 0 2px 6px hsl(222 42% 12% / 0.06), 0 20px 48px hsl(222 42% 12% / 0.14);
   }
 
   .dark {
@@ -73,7 +73,7 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply min-h-screen bg-background text-foreground antialiased;
     font-family: var(--font-inter), Inter, sans-serif;
   }
 
@@ -96,6 +96,11 @@
     background: hsl(var(--primary) / 0.22);
     color: hsl(var(--foreground));
   }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring) / 0.42);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -108,7 +113,8 @@
   }
 
   .page-header {
-    padding-bottom: 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid hsl(var(--border) / 0.7);
   }
 
   .page-shell {
@@ -118,14 +124,16 @@
   }
 
   .page-header h1 {
-    font-size: clamp(1.75rem, 2.5vw, 2.5rem);
-    line-height: 1.1;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.08;
+    text-wrap: balance;
   }
 
   .page-header p {
     margin-top: 0.5rem;
-    max-width: 42rem;
-    font-size: 0.975rem;
+    max-width: 44rem;
+    font-size: 0.94rem;
     line-height: 1.6;
     color: hsl(var(--muted-foreground));
   }
@@ -146,20 +154,29 @@
     align-items: center;
     justify-content: center;
     border: 1px solid hsl(var(--primary) / 0.24);
-    border-radius: 0.75rem;
+    border-radius: 0.875rem;
     background: hsl(var(--primary) / 0.12);
     color: hsl(var(--primary));
+    box-shadow: 0 1px 2px hsl(var(--primary) / 0.08);
   }
 
   .metric-card {
     position: relative;
     overflow: hidden;
+    border-color: hsl(var(--border) / 0.78);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.22);
+    box-shadow: var(--shadow-elevated);
   }
 
   .metric-card::before {
     position: absolute;
     inset: 0 auto 0 0;
-    width: 0.2rem;
+    width: 0.25rem;
     background: hsl(var(--primary));
     content: '';
   }
@@ -177,7 +194,70 @@
   }
 
   .mobile-nav {
-    box-shadow: 0 -10px 30px hsl(222 32% 16% / 0.1);
+    box-shadow: 0 -10px 30px hsl(222 42% 12% / 0.12);
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+
+  .dashboard-sidebar {
+    background: hsl(var(--card) / 0.9);
+    box-shadow: 8px 0 24px hsl(var(--foreground) / 0.025);
+  }
+
+  .dashboard-header {
+    box-shadow: 0 1px 0 hsl(var(--border) / 0.5);
+  }
+
+  .panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .panel-heading h2,
+  .panel-heading h3 {
+    text-wrap: balance;
+  }
+
+  .table-shell {
+    overflow: hidden;
+    border: 1px solid hsl(var(--border) / 0.72);
+    border-radius: 1rem;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+
+  .table-shell > div {
+    scrollbar-color: hsl(var(--primary) / 0.28) transparent;
+  }
+
+  .empty-state {
+    display: flex;
+    min-height: 15rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px dashed hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--muted) / 0.32);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .empty-state p {
+    max-width: 32rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.6;
+  }
+
+  .notification-card {
+    transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+  }
+
+  .notification-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-elevated);
   }
 
   .login-shell {
@@ -212,9 +292,8 @@
     position: relative;
     z-index: 1;
     border-color: hsl(var(--border) / 0.72);
-    background: hsl(var(--card) / 0.92);
+    background: hsl(var(--card));
     box-shadow: var(--shadow-elevated);
-    backdrop-filter: blur(16px);
   }
 
   .login-aside {
@@ -241,5 +320,62 @@
     border: 1px solid hsl(var(--gold) / 0.16);
     border-radius: 9999px;
     content: '';
+  }
+
+  .login-aside h1 {
+    text-wrap: balance;
+  }
+
+  .login-feature {
+    border-top: 1px solid hsl(0 0% 100% / 0.12);
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .app-main {
+    background: hsl(var(--background));
+  }
+
+  .page-shell {
+    padding-inline: 0.25rem;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .page-header.flex {
+    flex-direction: column;
+  }
+
+  .page-header.flex > button,
+  .page-header.flex > div:last-child {
+    width: 100%;
+  }
+
+  .page-header.flex > button {
+    min-height: 2.75rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.9rem;
+  }
+
+  .table-shell {
+    border-radius: 0.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

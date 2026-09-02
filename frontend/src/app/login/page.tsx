@@ -68,7 +68,7 @@ export default function LoginPage() {
           </p>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {['Trazabilidad de cada movimiento', 'Control financiero por expediente', 'Agenda y vencimientos visibles', 'Información centralizada y segura'].map((item) => (
-              <div key={item} className="flex items-center gap-2.5 text-sm text-white/75">
+              <div key={item} className="login-feature flex items-center gap-2.5 text-sm text-white/75">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-gold/10 text-gold">
                   <Check className="h-3.5 w-3.5" strokeWidth={2.2} />
                 </span>

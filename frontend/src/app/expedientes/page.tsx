@@ -65,8 +65,8 @@ export default function ExpedientesPage() {
         <Button onClick={() => setOpen(true)}><Plus className="mr-2 h-4 w-4" />Nuevo Expediente</Button>
       </div>
 
-      <Card className="overflow-hidden">
-        <CardHeader>
+      <Card className="table-shell">
+        <CardHeader className="border-b border-border/60">
           <div className="flex items-center gap-4">
             <Search className="h-4 w-4 text-muted-foreground" />
             <Input placeholder="Buscar por número o carátula..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)} className="max-w-sm" />
@@ -107,7 +107,7 @@ export default function ExpedientesPage() {
             <DialogDescription>Complete los datos del expediente</DialogDescription>
           </DialogHeader>
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Número</Label>
                 <Input value={form.numero} onChange={(e) => setForm({ ...form, numero: e.target.value })} required />
@@ -121,7 +121,7 @@ export default function ExpedientesPage() {
               <Label>Carátula</Label>
               <Input value={form.caratula} onChange={(e) => setForm({ ...form, caratula: e.target.value })} required />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Juzgado</Label>
                 <Input value={form.juzgado} onChange={(e) => setForm({ ...form, juzgado: e.target.value })} />
@@ -131,7 +131,7 @@ export default function ExpedientesPage() {
                 <Input value={form.secretaria} onChange={(e) => setForm({ ...form, secretaria: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Cliente</Label>
                 <Select value={form.clienteId} onValueChange={(v) => setForm({ ...form, clienteId: v })} required>
@@ -155,7 +155,7 @@ export default function ExpedientesPage() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Estado</Label>
                 <Select value={form.estado} onValueChange={(v) => setForm({ ...form, estado: v })}>

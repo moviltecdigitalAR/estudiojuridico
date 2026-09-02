@@ -45,11 +45,11 @@ export default function CalendarioPage() {
         </Card>
       </div>
       <Card>
-        <CardHeader>
+        <CardHeader className="border-b border-border/60">
           <CardTitle>Calendario</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center h-96 border-2 border-dashed rounded-lg">
+          <div className="empty-state min-h-[24rem]">
             <p className="text-muted-foreground">Integración con calendario próximamente</p>
           </div>
         </CardContent>

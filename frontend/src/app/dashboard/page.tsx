@@ -38,7 +38,7 @@ export default function DashboardPage() {
     : [];
 
   return (
-    <div className="page-shell space-y-7">
+    <div className="page-shell space-y-8">
       <div className="page-header flex items-end justify-between gap-4">
         <div>
           <span className="eyebrow">Vista general</span>
@@ -55,47 +55,50 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card className="metric-card">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium">Expedientes Activos</CardTitle>
             <Briefcase className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{stats?.totalExpedientes || 0}</div>
+            <div className="font-display text-3xl font-semibold tracking-[-0.04em]">{stats?.totalExpedientes || 0}</div>
           </CardContent>
         </Card>
         <Card className="metric-card metric-card-success">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium">Total Cobrado</CardTitle>
             <DollarSign className="h-4 w-4 text-emerald-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${stats?.totalCobrado?.toLocaleString('es-AR') || 0}</div>
+            <div className="font-display text-3xl font-semibold tracking-[-0.04em]">${stats?.totalCobrado?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
         <Card className="metric-card metric-card-warning">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium">Saldo Pendiente</CardTitle>
             <AlertTriangle className="h-4 w-4 text-amber-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${stats?.saldoPendiente?.toLocaleString('es-AR') || 0}</div>
+            <div className="font-display text-3xl font-semibold tracking-[-0.04em]">${stats?.saldoPendiente?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
         <Card className="metric-card metric-card-accent">
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
             <CardTitle className="text-sm font-medium">Rentabilidad</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${stats?.rentabilidad?.toLocaleString('es-AR') || 0}</div>
+            <div className="font-display text-3xl font-semibold tracking-[-0.04em]">${stats?.rentabilidad?.toLocaleString('es-AR') || 0}</div>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle>Cuotas Pendientes</CardTitle>
+        <Card className="border-primary/15">
+          <CardHeader className="panel-heading">
+            <div>
+              <span className="eyebrow">Seguimiento</span>
+              <CardTitle>Cuotas pendientes</CardTitle>
+            </div>
           </CardHeader>
           <CardContent className="space-y-2">
             <div className="flex items-center justify-between">
@@ -109,9 +112,12 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Clientes Morosos</CardTitle>
+        <Card className="border-destructive/15">
+          <CardHeader className="panel-heading">
+            <div>
+              <span className="eyebrow text-destructive">Atención</span>
+              <CardTitle>Clientes morosos</CardTitle>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
@@ -127,8 +133,11 @@ export default function DashboardPage() {
         </Card>
 
         <Card>
-          <CardHeader>
-            <CardTitle>Alertas Recientes</CardTitle>
+          <CardHeader className="panel-heading">
+            <div>
+              <span className="eyebrow">Actividad</span>
+              <CardTitle>Alertas recientes</CardTitle>
+            </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">

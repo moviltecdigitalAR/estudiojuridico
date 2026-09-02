@@ -54,7 +54,7 @@ export default function NotificacionesPage() {
           <h1 className="font-display text-3xl font-semibold tracking-tight">Notificaciones</h1>
           <p className="text-muted-foreground">Alertas y recordatorios del estudio</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <Button variant="outline" onClick={marcarTodas}><Check className="mr-2 h-4 w-4" />Marcar todas leídas</Button>
           <Button onClick={() => setOpen(true)}><Plus className="mr-2 h-4 w-4" />Nueva Alerta</Button>
         </div>
@@ -62,7 +62,7 @@ export default function NotificacionesPage() {
 
       <div className="space-y-3">
         {items.map((n) => (
-          <Card key={n.id} className={n.leida ? 'opacity-70' : 'border-l-4 border-l-primary'}>
+          <Card key={n.id} className={n.leida ? 'notification-card opacity-70' : 'notification-card border-l-4 border-l-primary'}>
             <CardContent className="p-4">
               <div className="flex items-start justify-between">
                 <div className="space-y-1">
@@ -108,7 +108,7 @@ export default function NotificacionesPage() {
               <Label>Mensaje</Label>
               <Textarea value={form.mensaje} onChange={(e) => setForm({ ...form, mensaje: e.target.value })} required />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Tipo</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm({ ...form, tipo: v })}>

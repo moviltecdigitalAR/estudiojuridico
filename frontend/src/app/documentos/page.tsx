@@ -15,12 +15,12 @@ export default function DocumentosPage() {
         </div>
         <Button><Upload className="mr-2 h-4 w-4" />Subir Documento</Button>
       </div>
-      <Card>
-        <CardHeader>
+      <Card className="overflow-hidden">
+        <CardHeader className="border-b border-border/60">
           <CardTitle>Archivos del Estudio</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center justify-center h-64 border-2 border-dashed rounded-lg">
+          <div className="empty-state">
             <div className="text-center">
               <FileText className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
               <p className="text-muted-foreground">Arrastre archivos aquí o use el botón de subida</p>

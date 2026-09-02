@@ -250,8 +250,8 @@ export default function FinanzasPage() {
         </TabsList>
 
         <TabsContent value="expedientes">
-          <Card className="overflow-hidden">
-            <CardHeader>
+          <Card className="table-shell">
+            <CardHeader className="border-b border-border/60">
               <CardTitle>Rentabilidad por Expediente</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
@@ -293,7 +293,7 @@ export default function FinanzasPage() {
         <TabsContent value="honorarios">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Card className="overflow-hidden">
-              <CardHeader>
+              <CardHeader className="border-b border-border/60">
                 <CardTitle>Registrar Honorarios</CardTitle>
               </CardHeader>
               <CardContent>
@@ -315,7 +315,7 @@ export default function FinanzasPage() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-2">
                       <Label>Monto total</Label>
                       <Input
@@ -378,8 +378,8 @@ export default function FinanzasPage() {
               </CardContent>
             </Card>
 
-            <Card className="overflow-hidden">
-              <CardHeader>
+            <Card className="table-shell">
+              <CardHeader className="border-b border-border/60">
                 <CardTitle>Honorarios registrados</CardTitle>
               </CardHeader>
               <CardContent>
@@ -411,8 +411,8 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="cuotas">
-          <Card className="overflow-hidden">
-            <CardHeader>
+          <Card className="table-shell">
+            <CardHeader className="border-b border-border/60">
               <CardTitle>Control de Cuotas</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
@@ -462,8 +462,8 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="pagos">
-          <Card className="overflow-hidden">
-            <CardHeader>
+          <Card className="table-shell">
+            <CardHeader className="border-b border-border/60">
               <CardTitle>Historial de Pagos</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
@@ -494,8 +494,8 @@ export default function FinanzasPage() {
         </TabsContent>
 
         <TabsContent value="gastos">
-          <Card className="overflow-hidden">
-            <CardHeader className="flex flex-row items-center justify-between">
+          <Card className="table-shell">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/60">
               <CardTitle>Gastos del Estudio</CardTitle>
               <Button onClick={() => setGastoOpen(true)}>Registrar gasto</Button>
             </CardHeader>
@@ -536,7 +536,7 @@ export default function FinanzasPage() {
             <DialogDescription>Expediente {pagoForm.expedienteNumero}</DialogDescription>
           </DialogHeader>
           <form onSubmit={handlePagarCuota} className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Monto</Label>
                 <Input type="number" min="0" value={pagoForm.monto}
@@ -594,7 +594,7 @@ export default function FinanzasPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Concepto</Label>
                 <Input value={gastoForm.concepto} onChange={(e) => setGastoForm({ ...gastoForm, concepto: e.target.value })} required />

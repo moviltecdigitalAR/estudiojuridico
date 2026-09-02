@@ -76,8 +76,8 @@ export default function ClientesPage() {
         </Button>
       </div>
 
-      <Card className="overflow-hidden">
-        <CardHeader>
+      <Card className="table-shell">
+        <CardHeader className="border-b border-border/60">
           <div className="flex items-center gap-4">
             <Search className="h-4 w-4 text-muted-foreground" />
             <Input placeholder="Buscar por nombre, apellido o CUIT..." value={busqueda} onChange={(e) => setBusqueda(e.target.value)} className="max-w-sm" />
@@ -142,7 +142,7 @@ export default function ClientesPage() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Nombre</Label>
                 <Input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
@@ -156,7 +156,7 @@ export default function ClientesPage() {
               <Label>Razón Social</Label>
               <Input value={form.razonSocial} onChange={(e) => setForm({ ...form, razonSocial: e.target.value })} />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>DNI</Label>
                 <Input value={form.dni} onChange={(e) => setForm({ ...form, dni: e.target.value })} />
@@ -166,7 +166,7 @@ export default function ClientesPage() {
                 <Input value={form.cuit} onChange={(e) => setForm({ ...form, cuit: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Teléfono</Label>
                 <Input value={form.telefono} onChange={(e) => setForm({ ...form, telefono: e.target.value })} />
@@ -176,7 +176,7 @@ export default function ClientesPage() {
                 <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>Ciudad</Label>
                 <Input value={form.ciudad} onChange={(e) => setForm({ ...form, ciudad: e.target.value })} />

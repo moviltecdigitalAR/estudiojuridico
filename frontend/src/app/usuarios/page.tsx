@@ -66,7 +66,7 @@ export default function UsuariosPage() {
         )}
       </div>
 
-      <Card>
+      <Card className="table-shell">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -115,7 +115,7 @@ export default function UsuariosPage() {
               <DialogDescription>Dar de alta un abogado o personal del estudio</DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>Nombre</Label>
                   <Input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} required />
@@ -133,7 +133,7 @@ export default function UsuariosPage() {
                 <Label>Contraseña</Label>
                 <Input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <Label>Rol</Label>
                   <Select value={form.rol} onValueChange={(v) => setForm({ ...form, rol: v })}>
